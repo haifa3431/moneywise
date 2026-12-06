@@ -308,7 +308,7 @@ export function Dashboard({
               <span className="empty-state__icon" aria-hidden="true">
                 <Target size={23} />
               </span>
-              <h2>Give your savings a finish line.</h2>
+              <h2 id="goal-heading">Give your savings a finish line.</h2>
               <p>
                 Set a target amount and date. We will turn it into a daily saving
                 plan.

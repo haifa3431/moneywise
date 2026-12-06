@@ -144,20 +144,19 @@ export function GoalDialog({ open, initial, onClose, onSave }: GoalDialogProps) 
             <p className="field-error" id={`${targetId}-error`}>
               {errors.target}
             </p>
-          ) : (
-            <div className="preset-row">
-              {TARGET_PRESETS.map((preset) => (
-                <button
-                  key={preset}
-                  type="button"
-                  className="preset-chip"
-                  onClick={() => updateField('target', String(preset))}
-                >
-                  ₹{preset.toLocaleString('en-IN')}
-                </button>
-              ))}
-            </div>
-          )}
+          ) : null}
+          <div className="preset-row">
+            {TARGET_PRESETS.map((preset) => (
+              <button
+                key={preset}
+                type="button"
+                className="preset-chip"
+                onClick={() => updateField('target', String(preset))}
+              >
+                ₹{preset.toLocaleString('en-IN')}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="form-field">
