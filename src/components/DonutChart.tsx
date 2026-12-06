@@ -14,13 +14,13 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 
 export function DonutChart({ data, onInspectCategory }: DonutChartProps) {
   const total = data.reduce((sum, item) => sum + item.amount, 0)
-  let cursor = 0
 
-  const segments = data.map((item) => {
+  const segments = data.map((item, index) => {
     const length = item.share * CIRCUMFERENCE
     const visibleLength = Math.max(length - 4, 1)
-    const offset = -cursor
-    cursor += length
+    const offset = -data
+      .slice(0, index)
+      .reduce((sum, previous) => sum + previous.share * CIRCUMFERENCE, 0)
 
     return {
       ...item,

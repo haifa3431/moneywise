@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type FormEvent } from 'react'
+import { useId, useRef, useState, type FormEvent } from 'react'
 import { CalendarDays, Target } from 'lucide-react'
 import type { SavingsGoal } from '../types'
 import { addDaysISO, todayISO } from '../lib/date'
@@ -46,17 +46,11 @@ export function GoalDialog({ open, initial, onClose, onSave }: GoalDialogProps) 
   )
   const [errors, setErrors] = useState<GoalErrors>({})
   const [attempted, setAttempted] = useState(false)
+  const targetRef = useRef<HTMLInputElement>(null)
   const baseId = useId()
   const nameId = `${baseId}-name`
   const targetId = `${baseId}-target`
   const dateId = `${baseId}-date`
-
-  useEffect(() => {
-    if (!open) return
-    setValues(buildInitialValues(initial, today))
-    setErrors({})
-    setAttempted(false)
-  }, [open, initial, today])
 
   function updateField<K extends keyof GoalFormValues>(
     field: K,
@@ -94,6 +88,7 @@ export function GoalDialog({ open, initial, onClose, onSave }: GoalDialogProps) 
       title={initial ? 'Edit savings goal' : 'Set a savings goal'}
       description="Your current balance counts toward this goal. Pick something worth saving for."
       className="modal--form modal--goal"
+      initialFocusRef={targetRef}
     >
       <form className="goal-form" onSubmit={handleSubmit} noValidate>
         {attempted && hasErrors(errors) ? (
@@ -132,6 +127,7 @@ export function GoalDialog({ open, initial, onClose, onSave }: GoalDialogProps) 
           <div className={`amount-input${errors.target ? ' amount-input--error' : ''}`}>
             <span aria-hidden="true">₹</span>
             <input
+              ref={targetRef}
               id={targetId}
               name="target"
               type="text"
@@ -142,7 +138,6 @@ export function GoalDialog({ open, initial, onClose, onSave }: GoalDialogProps) 
               onChange={(event) => updateField('target', event.target.value)}
               aria-invalid={Boolean(errors.target)}
               aria-describedby={errors.target ? `${targetId}-error` : undefined}
-              autoFocus
             />
           </div>
           {errors.target ? (

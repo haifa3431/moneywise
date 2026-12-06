@@ -53,7 +53,9 @@ export default function App() {
     open: boolean
     transaction: Transaction | null
   }>({ open: false, transaction: null })
+  const [entrySequence, setEntrySequence] = useState(0)
   const [goalDialogOpen, setGoalDialogOpen] = useState(false)
+  const [goalSequence, setGoalSequence] = useState(0)
   const [deleteTarget, setDeleteTarget] = useState<Transaction | null>(null)
   const [clearDemoOpen, setClearDemoOpen] = useState(false)
   const [toast, setToast] = useState<{ id: number; message: string } | null>(null)
@@ -121,11 +123,18 @@ export default function App() {
   }
 
   function openAddEntry() {
+    setEntrySequence((sequence) => sequence + 1)
     setEntryDialog({ open: true, transaction: null })
   }
 
   function openEditEntry(transaction: Transaction) {
+    setEntrySequence((sequence) => sequence + 1)
     setEntryDialog({ open: true, transaction })
+  }
+
+  function openGoalDialog() {
+    setGoalSequence((sequence) => sequence + 1)
+    setGoalDialogOpen(true)
   }
 
   function closeEntryDialog() {
@@ -224,7 +233,7 @@ export default function App() {
               onAddEntry={openAddEntry}
               onEditEntry={openEditEntry}
               onDeleteEntry={setDeleteTarget}
-              onEditGoal={() => setGoalDialogOpen(true)}
+              onEditGoal={openGoalDialog}
               onViewGoal={() => navigate('goal')}
               onViewHistory={() => navigate('history')}
               onInspectCategory={inspectCategory}
@@ -248,7 +257,7 @@ export default function App() {
               goalProgress={goalProgress}
               pace={pace}
               today={today}
-              onEditGoal={() => setGoalDialogOpen(true)}
+              onEditGoal={openGoalDialog}
               onAddEntry={openAddEntry}
               onViewHistory={() => navigate('history')}
             />
@@ -257,6 +266,7 @@ export default function App() {
       </AppShell>
 
       <EntryDialog
+        key={`entry-${entrySequence}`}
         open={entryDialog.open}
         initial={entryDialog.transaction}
         onClose={closeEntryDialog}
@@ -264,6 +274,7 @@ export default function App() {
       />
 
       <GoalDialog
+        key={`goal-${goalSequence}`}
         open={goalDialogOpen}
         initial={state.goal}
         onClose={() => setGoalDialogOpen(false)}

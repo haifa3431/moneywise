@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { useEffect, useId, useRef, type ReactNode, type RefObject } from 'react'
 import { X } from 'lucide-react'
 
 interface ModalProps {
@@ -8,6 +8,7 @@ interface ModalProps {
   description?: string
   children: ReactNode
   className?: string
+  initialFocusRef?: RefObject<HTMLElement | null>
 }
 
 export function Modal({
@@ -17,6 +18,7 @@ export function Modal({
   description,
   children,
   className = '',
+  initialFocusRef,
 }: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleId = useId()
@@ -28,10 +30,11 @@ export function Modal({
 
     if (open && !dialog.open) {
       dialog.showModal()
+      initialFocusRef?.current?.focus()
     } else if (!open && dialog.open) {
       dialog.close()
     }
-  }, [open])
+  }, [initialFocusRef, open])
 
   return (
     <dialog

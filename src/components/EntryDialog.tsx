@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { useId, useRef, useState, type FormEvent } from 'react'
 import { ArrowDownLeft, ArrowUpRight, CalendarDays, StickyNote } from 'lucide-react'
 import { CATEGORY_META, getCategoriesFor } from '../data/categories'
 import type { Category, EntryType, Transaction, TransactionInput } from '../types'
@@ -49,17 +49,11 @@ export function EntryDialog({
   const [errors, setErrors] = useState<EntryErrors>({})
   const [attempted, setAttempted] = useState(false)
   const formRef = useRef<HTMLFormElement>(null)
+  const amountRef = useRef<HTMLInputElement>(null)
   const baseId = useId()
   const noteId = `${baseId}-note`
   const amountId = `${baseId}-amount`
   const dateId = `${baseId}-date`
-
-  useEffect(() => {
-    if (!open) return
-    setValues(buildInitialValues(initial, today))
-    setErrors({})
-    setAttempted(false)
-  }, [open, initial, today])
 
   const categories = getCategoriesFor(values.type)
 
@@ -110,6 +104,7 @@ export function EntryDialog({
           : 'Record money in or money out. Every entry stays on this device.'
       }
       className="modal--form"
+      initialFocusRef={amountRef}
     >
       <form ref={formRef} className="entry-form" onSubmit={handleSubmit} noValidate>
         {attempted && hasErrors(errors) ? (
@@ -159,6 +154,7 @@ export function EntryDialog({
             <div className={`amount-input${errors.amount ? ' amount-input--error' : ''}`}>
               <span aria-hidden="true">₹</span>
               <input
+                ref={amountRef}
                 id={amountId}
                 name="amount"
                 type="text"
@@ -169,7 +165,6 @@ export function EntryDialog({
                 onChange={(event) => updateField('amount', event.target.value)}
                 aria-invalid={Boolean(errors.amount)}
                 aria-describedby={errors.amount ? `${amountId}-error` : undefined}
-                autoFocus
               />
             </div>
             {errors.amount ? (
