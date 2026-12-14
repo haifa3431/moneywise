@@ -91,12 +91,6 @@ scaffolder in a later step: the first commit contains the complete application.
 
 The project was built with the `opencode` coding agent.
 
-| Session       | ID                               | Started (IST)       | Agent                                          | Model                 | What it did                                                                                                                 |
-| ------------- | -------------------------------- | ------------------- | ---------------------------------------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Main build    | `ses_db4e7a1ddffegg3w4CXpvWEDCp` | 2026-12-06 16:53:37 | `build` (messages: `orchestrator` and `build`) | `opencode/big-pickle` | Scaffolded the app, wrote every source file, ran builds/tests/lint, started the dev and preview servers, committed the work |
-| UI review     | `ses_db3f11296ffeBtVzgqnWJye7rG` | 2026-12-06 21:22:56 | `frontend` subagent                            | `opencode/big-pickle` | Reviewed UX, accessibility, visual quality, and frontend correctness                                                        |
-| Documentation | `ses_d9fbfcf20ffeyCCUjtVqxs5C9B` | 2026-12-10 19:29:09 | `orchestrator`                                 | `opencode/big-pickle` | Created this `creation.md`                                                                                                  |
-
 Exact AI stack:
 
 - **Provider/model:** `opencode` provider with model ID `big-pickle`, variant `default`.
@@ -189,19 +183,6 @@ The agent verified the running app, not just the source:
 - `.playwright-mcp/` contains 14 local artifacts: 8 page snapshots (`.yml`) and 6 console
   logs (`.log`), dated 2026-12-06 and 2026-12-07. It is git-ignored.
 - A temporary `desktop-1280.png` was also captured during review and then removed.
-
-#### Shell, editor, and environment
-
-- **Shell:** zsh. The user's history file is `~/.histfile`; aliases come from
-  `~/dotfiles/zsh/alias.zsh`.
-- **Project creation sequence in history:** `mkdir finance`, `cd finance`, then `o`
-  (`alias o="opencode"`). Later entries include `opencode` and `v README.md`.
-- **Editor:** Neovim. The alias `v` expands to `nvim`; `~/dotfiles/zsh/env.zsh` sets
-  `EDITOR`, `VISUAL`, `GIT_EDITOR`, and `SUDO_EDITOR` to `nvim`. The shell history shows
-  `v README.md` used for manual review.
-- **Environment management:** Nix and Home Manager. `~/dotfiles/home-manager/home.nix`
-  installs `pkgs.opencode`; `node`, `npm`, `nvim`, and `playwright-mcp` resolve from the
-  Nix profile. This is also why the Oxlint version is pinned.
 
 #### Main tools
 
@@ -321,15 +302,6 @@ The recorded shell history and AI `bash` calls show this order:
 12. Color contrast was checked with temporary Node scripts
     `/tmp/opencode/contrast.mjs` and `/tmp/opencode/contrast2.mjs`.
 13. Final verification ran `npm run build`, `npm test`, and `npm run lint`.
-
-The four commits, in order:
-
-| Commit    | Message                                     |
-| --------- | ------------------------------------------- |
-| `4b5dcf3` | `Build MoneyWise tracker with tests`        |
-| `11c3813` | `Fix dialog focus and lint warnings`        |
-| `6274a6d` | `Document MoneyWise usage and development`  |
-| `83dbb19` | `Polish goal form and empty-state labeling` |
 
 ---
 
