@@ -38,6 +38,12 @@ const EMPTY_FILTERS: TransactionFilters = {
   to: '',
 }
 
+const VIEW_TITLES: Record<View, string> = {
+  overview: 'MoneyWise — pocket money and savings tracker',
+  history: 'History — MoneyWise',
+  goal: 'Savings goal — MoneyWise',
+}
+
 function createId(): string {
   if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) {
     return crypto.randomUUID()
@@ -64,6 +70,10 @@ export default function App() {
   useEffect(() => {
     saveFinanceState(state)
   }, [state])
+
+  useEffect(() => {
+    document.title = VIEW_TITLES[view]
+  }, [view])
 
   useEffect(() => {
     if (!toast) return
@@ -119,7 +129,10 @@ export default function App() {
 
   function navigate(nextView: View) {
     setView(nextView)
-    window.scrollTo({ top: 0, left: 0 })
+    window.requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0 })
+      document.getElementById('main-content')?.focus({ preventScroll: true })
+    })
   }
 
   function openAddEntry() {

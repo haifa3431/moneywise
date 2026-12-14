@@ -89,7 +89,7 @@ export function DonutChart({ data, onInspectCategory }: DonutChartProps) {
                   type="button"
                   className="donut-legend__button"
                   onClick={() => onInspectCategory(item.category)}
-                  aria-label={`Show ${meta.label} entries in history`}
+                  aria-label={`Show ${meta.label} spending: ${formatCurrency(item.amount)}, ${formatPercent(item.share)}`}
                 >
                   <span
                     className="donut-legend__dot"

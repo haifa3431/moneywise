@@ -114,8 +114,8 @@ export function AppShell({
                   <Sparkles size={17} />
                 </span>
                 <p>
-                  <strong>You're exploring sample data.</strong> These entries are
-                  fictional. Clear them when you're ready to start your own tracker.
+                  <strong>You’re exploring sample data.</strong> These entries are
+                  fictional. Clear them when you’re ready to start your own tracker.
                 </p>
                 <button type="button" onClick={onStartFresh}>
                   Start fresh

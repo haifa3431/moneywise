@@ -1,5 +1,5 @@
 import { useId, useRef, useState, type FormEvent } from 'react'
-import { ArrowDownLeft, ArrowUpRight, CalendarDays, StickyNote } from 'lucide-react'
+import { ArrowDownLeft, ArrowUpRight, CalendarDays, Check, StickyNote } from 'lucide-react'
 import { CATEGORY_META, getCategoriesFor } from '../data/categories'
 import type { Category, EntryType, Transaction, TransactionInput } from '../types'
 import { hasErrors, toTransactionInput, validateEntry, type EntryErrors, type EntryFormValues } from '../lib/validation'
@@ -229,6 +229,13 @@ export function EntryDialog({
                     aria-hidden="true"
                   />
                   <span>{categoryMeta.label}</span>
+                  {values.category === category ? (
+                    <Check
+                      className="category-option__check"
+                      size={15}
+                      aria-hidden="true"
+                    />
+                  ) : null}
                 </label>
               )
             })}

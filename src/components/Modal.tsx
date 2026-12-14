@@ -6,6 +6,7 @@ interface ModalProps {
   onClose: () => void
   title: string
   description?: string
+  describedById?: string
   children: ReactNode
   className?: string
   initialFocusRef?: RefObject<HTMLElement | null>
@@ -16,6 +17,7 @@ export function Modal({
   onClose,
   title,
   description,
+  describedById,
   children,
   className = '',
   initialFocusRef,
@@ -41,7 +43,7 @@ export function Modal({
       ref={dialogRef}
       className={`modal ${className}`.trim()}
       aria-labelledby={titleId}
-      aria-describedby={description ? descriptionId : undefined}
+      aria-describedby={description ? descriptionId : describedById}
       onCancel={(event) => {
         event.preventDefault()
         onClose()
